@@ -30,3 +30,6 @@ calendar→HUD: line 1 start · $50,000,000 tag: "fifty" · LEO tag: "Meet Leo" 
 - No acne/pimples on Leo (the reference's look); Leo's markers are the hair-nest, Kevin, eye bags and stubble.
 - Music is a simple synthesized loop (no licensed track), voice is free TTS (ElevenLabs credits exhausted).
 - Narration is ~10 % faster than the reference (194 vs 177 wpm) to keep the episode under 50 s.
+- **Check loop (compare.py, first 12 s, grammar mode), round 2:** cuts ✅, motion ✅ (DTW corr 0.85), longest hold ✅ (1.53 s vs 1.67 s).
+  Not passed, accepted: rhythm 1.2 vs 0.9 graphic events/s (our first 12 s carries more story beats: $50M, Leo tag, 2021, cans, phone), timeline order ρ 0.35 (different story, different elements),
+  framing (OpenCV face detector on cartoon faces is unreliable; by eye the wide shot now matches: character ≈ 0.40–0.89 of frame height, caption across the body).
