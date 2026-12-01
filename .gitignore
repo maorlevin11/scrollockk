@@ -2,3 +2,4 @@ node_modules/
 leo-ep1/out/
 copy/*/ref/
 copy/*/round*/
+*.bundle
