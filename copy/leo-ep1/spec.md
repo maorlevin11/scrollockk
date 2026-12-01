@@ -3,14 +3,14 @@
 ## Scope
 - **Reference:** user's WhatsApp clip (720×1280, 30 fps, 102 s), a 2D cartoon "30-day glow-up" series. Analysed 0–40 s in detail (frame strip), whole video by overview sheet. Reference file stays private; analysis only.
 - **Footage:** none. All visuals are original vector art drawn in code (Leo, Kevin the canary, Brad, Grandpa, bedroom, office, mansion, shower, dentist).
-- **Words:** our own Leo script (17 lines), voiced with Kokoro `am_puck` at 1.0×, word timings from Whisper.
+- **Words:** our own Leo script (17 lines), voiced with Gemini TTS (`gemini-3.1-flash-tts-preview`, voice `Puck`, one take, sped up 1.1×), word timings from Whisper aligned to the script.
 - **Fidelity:** `grammar` (same moves, layouts, rhythm; timing follows our voice).
-- **Output:** 1080×1920, 30 fps, ≈48.9 s.
+- **Output:** 1080×1920, 30 fps, ≈50.9 s.
 
 ## Measured style (reference px → output px, ×1.5)
 | Element | Measured | Used |
 |---|---|---|
-| Narration pace | 177 wpm (Whisper, 0–40 s), male, slangy | 194 wpm, `am_puck` |
+| Narration pace | 177 wpm (Whisper, 0–40 s), male, slangy | ≈186 wpm, Gemini `Puck` |
 | Caption | Heavy condensed sans (Anton-class), white + 1 coloured keyword, black stroke + drop shadow, rows 889–954 of 1280 → centre 0.72 H, cap height ≈ 65 px | Anton 132 px, centre y 1382, stroke 12 px, shadow 7 px |
 | Caption chunk | 1–3 words, hard switch every ≈ 22 frames (0.73 s), stays until next | ≤ 3 words, break on punctuation/pause, hard switch + 3-frame 0.86→1 pop |
 | Keyword colours | yellow `#fcd73b` names, red bad things, orange/blue objects | yellow names, red bad, green money, blue objects |
@@ -28,8 +28,8 @@ calendar→HUD: line 1 start · $50,000,000 tag: "fifty" · LEO tag: "Meet Leo" 
 ## Deviations
 - Story, characters, words and drawings are original; only the editing grammar is copied.
 - No acne/pimples on Leo (the reference's look); Leo's markers are the hair-nest, Kevin, eye bags and stubble.
-- Music is a simple synthesized loop (no licensed track), voice is free TTS (ElevenLabs credits exhausted).
-- Narration is ~10 % faster than the reference (194 vs 177 wpm) to keep the episode under 50 s.
+- Music is a simple synthesized loop (no licensed track), voice is Gemini TTS (re-voiced from the earlier Kokoro read).
+- Narration is ~5 % faster than the reference (≈186 vs 177 wpm); the Gemini take was sped up 1.1× to keep the episode near 50 s.
 - **Check loop (compare.py, first 12 s, grammar mode), round 2:** cuts ✅, motion ✅ (DTW corr 0.85), longest hold ✅ (1.53 s vs 1.67 s).
   Not passed, accepted: rhythm 1.2 vs 0.9 graphic events/s (our first 12 s carries more story beats: $50M, Leo tag, 2021, cans, phone), timeline order ρ 0.35 (different story, different elements),
   framing (OpenCV face detector on cartoon faces is unreliable; by eye the wide shot now matches: character ≈ 0.40–0.89 of frame height, caption across the body).
